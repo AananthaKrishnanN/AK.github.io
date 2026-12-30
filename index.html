@@ -6,6 +6,7 @@
     <title>Aanantha Krishnan N. | Aerospace Engineering</title>
     <meta name="description" content="Aanantha Krishnan N., Aerospace Engineering student at IIT Kharagpur, working on combustion instability, shock-driven mixing and propulsion flows.">
     <link rel="icon" type="image/png" href="icon.png">
+    <script>try { document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") || "dark"); } catch (e) {}</script>
     <style>
         /* Base Dark Theme Variables */
         :root {
@@ -115,7 +116,6 @@
             border-radius: 12px;
             border: 1px solid var(--border);
             box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-            max-width: 850px; 
         }
 
         h1 {
@@ -149,8 +149,26 @@
         .hero-button.primary { background-color: #1f6feb; border-color: #1f6feb; color: #ffffff; }
         .hero-button:hover { filter: brightness(1.15); }
 
-        .publications { max-width: 850px; margin-top: 3rem; }
-        .publications h2 { font-size: 1.4rem; color: var(--text-bright); margin-bottom: 1rem; }
+        .work, .publications { margin-top: 3.5rem; }
+        .work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+        .work-item { text-decoration: none; }
+        .work-item img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: #ffffff;
+            margin-bottom: 0.8rem;
+        }
+        .work-item img.contain { object-fit: contain; }
+        .work-title { display: block; font-size: 1.1rem; font-weight: 600; color: var(--text-bright); }
+        .work-text { display: block; color: var(--text-muted); }
+        .work-item:hover .work-title { color: var(--accent); }
+        a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+        .work h2, .publications h2 { font-size: 1.4rem; color: var(--text-bright); margin-bottom: 1rem; }
         .publication {
             display: block;
             padding: 1.1rem 0;
@@ -178,6 +196,7 @@
                 background: url('background.jpeg') 70% 30% / cover;
             }
             h1 { font-size: 2.2rem; }
+            .work-grid { grid-template-columns: 1fr; }
             .theme-toggle { margin-left: 0; }
         }
     </style>
@@ -213,7 +232,34 @@
         </div>
     </header>
 
-    <!-- 02 PUBLICATIONS -->
+    <!-- 02 SELECTED WORK -->
+    <section class="work">
+        <h2>Selected Work</h2>
+        <div class="work-grid">
+            <a class="work-item" href="research.html#experiments">
+                <img src="1.png" alt="Schematic of a transverse wave crossing the injector jet" class="contain">
+                <span class="work-title">Blast wave across an air–helium jet</span>
+                <span class="work-text">High-speed Schlieren experiments on a planar coaxial injector</span>
+            </a>
+            <a class="work-item" href="research.html#cfd">
+                <img src="Picture2.gif" alt="Vorticity in the simulated coaxial jet">
+                <span class="work-title">Shear coaxial jet simulations</span>
+                <span class="work-text">k-ω SST simulations, verified against NASA's coflowing jet</span>
+            </a>
+            <a class="work-item" href="research.html#combustor">
+                <img src="Picture4.png" alt="Spectrogram and FFT of combustor pressure data">
+                <span class="work-title">Dump combustor pressure oscillations</span>
+                <span class="work-text">Dynamic pressure measurement and spectral analysis</span>
+            </a>
+            <a class="work-item" href="research.html#dbf">
+                <img src="Picture1.jpg" alt="The Pushpak aircraft, CAD model and built aircraft" class="contain">
+                <span class="work-title">AIAA Design/Build/Fly 2026</span>
+                <span class="work-text">Design lead, 39th globally and 5th in Asia</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- 03 PUBLICATIONS -->
     <section class="publications">
         <h2>Publications & Conferences</h2>
 
