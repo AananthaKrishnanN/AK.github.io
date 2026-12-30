@@ -127,8 +127,13 @@
         @media (min-width: 768px) {
             .research-container {
                 grid-template-columns: 1fr 2fr;
-                gap: 4rem;
+                grid-template-rows: auto 1fr;
+                column-gap: 4rem;
+                row-gap: 0;
             }
+            .project-list { grid-column: 1; grid-row: 1; }
+            .skills-section { grid-column: 1; grid-row: 2; }
+            .project-content { grid-column: 2; grid-row: 1 / span 2; min-width: 0; }
         }
 
         .project-list {
@@ -310,6 +315,31 @@
             .w-80 { width: 80%; }
         }
 
+        .group-label { margin: 0.5rem 0 0; font-size: 0.95rem; font-weight: 600; color: var(--text-bright); }
+
+        .project-detail ul { padding-left: 1.2rem; margin: 0 0 1.5rem; }
+        .project-detail li { margin-bottom: 0.6rem; font-size: 1.05rem; }
+
+        .resource-button.pending { border-style: dashed; border-color: var(--border); color: var(--text-muted); background: none; }
+        .button-row { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 1.2rem 0 1.8rem; }
+        .button-row .resource-button { margin: 0; }
+
+        .part-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+        .part-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.2rem;
+            background: transparent;
+            color: var(--text-main);
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+        .part-card:hover { border-color: var(--accent); }
+        .part-card strong { display: block; color: var(--text-bright); margin-bottom: 0.4rem; }
+
+        figure { margin: 0 0 1.5rem; }
+
         /* Mobile specific styling */
         @media (max-width: 768px) {
             .container { padding: 2rem 1.5rem; }
@@ -336,129 +366,158 @@
         <!-- LEFT COLUMN -->
         <div class="project-list">
 
-            <!-- Project 1 -->
-            <button class="project-link active-project"
-                    onclick="showProject('project-1', this)">
-                <h3>Density-Stratified Flows</h3>
+            <p class="group-label">Bachelor's Thesis (BTP-1)</p>
+
+            <button class="project-link active-project" data-project="btp">
+                <h3>Thesis Overview</h3>
                 <p class="sub-meta">APSYS Lab | Aug 2025 – Present</p>
             </button>
 
+            <button class="project-link" data-project="experiments">
+                <h3>Experimental Work</h3>
+                <p class="sub-meta">AIAA SciTech 2027</p>
+            </button>
+
+            <button class="project-link" data-project="cfd">
+                <h3>CFD Work</h3>
+                <p class="sub-meta">AIAA AVIATION 2027</p>
+            </button>
+
+            <p class="group-label">Other Projects</p>
+
             <!-- Project 2 -->
-            <button class="project-link"
-                    onclick="showProject('project-2', this)">
+            <button class="project-link" data-project="combustor">
                 <h3>Vertical Dump Combustor</h3>
                 <p class="sub-meta">APSYS Lab | May 2024 – Dec 2024</p>
             </button>
 
             <!-- Project 3 -->
-            <button class="project-link"
-                    onclick="showProject('project-3', this)">
+            <button class="project-link" data-project="dbf">
                 <h3>AIAA DBF 2026</h3>
                 <p class="sub-meta">Design Team Lead | Nov 2025 – Apr 2026</p>
             </button>
 
             <!-- Project 4 -->
-            <button class="project-link"
-                    onclick="showProject('project-4', this)">
+            <button class="project-link" data-project="sea-wave">
                 <h3>Sea Wave Detection</h3>
                 <p class="sub-meta">RAFT Lab | May 2025 – Jun 2025</p>
             </button>
-
-            <!-- SKILLS -->
-            <div class="skills-section">
-
-                <div class="skill-category">
-                    <h4>Research Areas</h4>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Combustion Instability</span>
-                        <span class="skill-tag">Thermoacoustics</span>
-                        <span class="skill-tag">Vortex Dynamics</span>
-                        <span class="skill-tag">Compressible Flow</span>
-                        <span class="skill-tag">Density-Stratified Flow</span>
-                        <span class="skill-tag">Baroclinic Vorticity</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h4>Diagnostics & DAQ</h4>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Schlieren</span>
-                        <span class="skill-tag">Shadowgraphy</span>
-                        <span class="skill-tag">High-Speed Imaging</span>
-                        <span class="skill-tag">High-Speed DAQ</span>
-                        <span class="skill-tag">LabVIEW</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h4>CFD & Engineering</h4>
-                    <div class="skill-tags">
-                        <span class="skill-tag">ANSYS Fluent</span>
-                        <span class="skill-tag">MATLAB</span>
-                        <span class="skill-tag">Onshape</span>
-                        <span class="skill-tag">SolidWorks</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h4>Programming & AI</h4>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Python</span>
-                        <span class="skill-tag">C/C++</span>
-                        <span class="skill-tag">PyTorch</span>
-                        <span class="skill-tag">OpenCV</span>
-                        <span class="skill-tag">PySR</span>
-                    </div>
-                </div>
-
-            </div>
         </div>
 
         <!-- RIGHT COLUMN -->
         <div class="project-content">
 
-            <!-- PROJECT 1: DENSITY STRATIFIED FLOW -->
-            <div id="project-1" class="project-detail" style="display: block;">
+            <!-- BTP-1: OVERVIEW -->
+            <div id="project-btp" class="project-detail" style="display: block;">
                 <h2>Shear Coaxial Flow Interaction with Transverse Pressure Waves</h2>
                 <span class="meta">
-                    APSYS Lab, IIT Kharagpur | Prof. Amardip Ghosh
+                    Bachelor's Thesis (BTP-1) | APSYS Lab, IIT Kharagpur | Prof. Amardip Ghosh
                 </span>
-                <h3 class="section-title">AIAA SciTech 2027 abstract</h3>
-                <a href="https://drive.google.com/file/d/1l87rqQ0T5ipB8y-eTvRAcvV965FEh4Og/view?usp=drive_link"
-                   target="_blank"
-                   class="resource-button">
-                    Read AIAA SciTech 2027 Abstract ↗
-                </a>
+                <div class="button-row">
+                    <a data-link="btpReport" class="resource-button">BTP-1 Report ↗</a>
+                    <a data-link="btpPresentation" class="resource-button">BTP-1 Presentation ↗</a>
+                </div>
                 <p>
-                    Investigating how transverse pressure waves perturb density-stratified coaxial flow and generate instability and baroclinic vorticity relevant to combustion dynamics in liquid rocket injectors.
+                    In a rocket engine, pressure waves can travel sideways across the propellant injectors. When such a wave crosses the boundary between a light and a heavy gas, it makes the flow there start to spin. This is called baroclinic vorticity, and it can change how the propellants mix and burn.
+                </p>
+                <p>
+                    My thesis studies this step on its own, without combustion, using air and helium in a planar shear coaxial injector.
                 </p>
                 <img src="1.png"
-                     alt="Schematic of transverse pressure interaction with coaxial flows"
+                     alt="Schematic of a transverse pressure wave crossing a coaxial flow"
                      class="project-image img-fluid w-50">
                 <p class="caption">
-                    <em>Schematic of transverse pressure interaction with coaxial flow</em>
+                    <em>A transverse pressure wave crossing the light and heavy gas interfaces of the injector flow</em>
                 </p>
+                <h3 class="section-title">Two parts of the work</h3>
+                <div class="part-cards">
+                    <button class="part-card" data-project="experiments">
+                        <strong>Experimental Work</strong>
+                        A blast wave crosses the jet and is filmed with high-speed Schlieren.
+                    </button>
+                    <button class="part-card" data-project="cfd">
+                        <strong>CFD Work</strong>
+                        The solver is verified first, then used to study the jet and the shock.
+                    </button>
+                </div>
+            </div>
+
+            <!-- BTP-1: EXPERIMENTS -->
+            <div id="project-experiments" class="project-detail">
+                <h2>Transverse Wave Interactions with a 2D Non-Reacting Shear Coaxial Flow-field</h2>
+                <span class="meta">
+                    Experimental Work | Accepted, AIAA SciTech Forum 2027
+                </span>
+                <div class="button-row">
+                    <a data-link="scitechPaper" class="resource-button">SciTech Paper ↗</a>
+                    <a data-link="scitechAbstract" class="resource-button">Accepted Abstract ↗</a>
+                </div>
                 <p>
-                    Designed the experimental rig and developed an end-to-end
-                    CFD framework in ANSYS Fluent, including geometry,
-                    meshing, and solver setup.
+                    A blast wave is sent across a planar air–helium jet to see how the gas interfaces respond. I helped design the rig and run the experiments with the APSYS Lab team.
                 </p>
+                <figure data-image="experimentRig" hidden>
+                    <img alt="Experimental setup for the blast wave and coaxial jet" class="project-image">
+                    <figcaption class="caption"><em>Experimental setup</em></figcaption>
+                </figure>
+                <h3 class="section-title">Setup</h3>
+                <ul>
+                    <li><strong>Injector:</strong> a 19.05 mm centre jet between two 6.35 mm co-flow slots.</li>
+                    <li><strong>Wave source:</strong> a pre-detonator that fires a blast wave into the test section.</li>
+                    <li><strong>Flow control:</strong> choked orifices set the gas flow, controlled through LabVIEW.</li>
+                    <li><strong>Imaging:</strong> Z-type Schlieren with a high-speed camera, at 110,000 frames per second in the early tests.</li>
+                </ul>
+                <h3 class="section-title">Test cases</h3>
+                <ul>
+                    <li>Both gas arrangements were tested: helium around air, and air around helium.</li>
+                    <li>The final cases used lower jet speeds, because the faster jets were too turbulent to show the effect of the wave clearly.</li>
+                    <li>Each final case has a matching recording without the wave, so its effect can be separated from the natural motion of the jet.</li>
+                </ul>
+                <figure data-image="experimentSchlieren" hidden>
+                    <img alt="High-speed Schlieren of the wave crossing the jet" class="project-image">
+                    <figcaption class="caption"><em>High-speed Schlieren of the wave crossing the jet</em></figcaption>
+                </figure>
+            </div>
+
+            <!-- BTP-1: CFD -->
+            <div id="project-cfd" class="project-detail">
+                <h2>Numerical Investigation of Shock-Induced Hydrodynamic Instabilities in Shear Coaxial Jets</h2>
+                <span class="meta">
+                    CFD Work | Extended abstract submitted, AIAA AVIATION Forum 2027
+                </span>
+                <div class="button-row">
+                    <a data-link="aviationAbstract" class="resource-button">AVIATION Abstract ↗</a>
+                </div>
                 <p>
-                    Conducted transient simulations of shock–interface interactions to investigate Richtmyer–Meshkov dynamics and baroclinic vorticity generation
+                    The simulations use unsteady RANS with the k-ω SST turbulence model in ANSYS Fluent, run on IIT Kharagpur's PARAM Shakti supercomputer. The solver was checked against a known case before being used on our own flow.
                 </p>
-                <img src="Media1.gif"
-                     alt="CFD simulation showing instability evolution"
-                     class="project-image">
-                <p class="caption">
-                    <em>
-                        Numerical Schlieren and helium mass-fraction evolution
-                        capturing the development of flow instabilities.
-                    </em>
+                <h3 class="section-title">1. Solver verification</h3>
+                <p>
+                    I reproduced NASA Langley's 2D coflowing jet case on successively finer grids. The velocity agreed with NASA's FUN3D solution to within 0.15% at the three stations compared.
+                </p>
+                <figure data-image="cfdVerification" hidden>
+                    <img alt="Velocity comparison with the NASA reference solution" class="project-image">
+                    <figcaption class="caption"><em>Comparison with the NASA reference solution</em></figcaption>
+                </figure>
+                <h3 class="section-title">2. Baseline jet</h3>
+                <p>
+                    I built a block-structured mesh of our injector and simulated an air–air jet first, to understand the flow and the boundary conditions before adding a second gas.
+                </p>
+                <h3 class="section-title">3. Shock and gas interface</h3>
+                <p>
+                    Shock-tube simulations of helium–air interfaces, with the wave arriving from the light side and from the heavy side, show how the direction of travel changes the vorticity created.
+                </p>
+                <figure data-image="cfdResult" hidden>
+                    <img alt="CFD result of the shock and gas interface" class="project-image">
+                    <figcaption class="caption"><em>Result from the current solver</em></figcaption>
+                </figure>
+                <h3 class="section-title">Next step</h3>
+                <p>
+                    Simulating the wave crossing the full air–helium jet, for comparison with the Schlieren experiments.
                 </p>
             </div>
 
             <!-- PROJECT 2: VERTICAL DUMP COMBUSTOR -->
-            <div id="project-2" class="project-detail">
+            <div id="project-combustor" class="project-detail">
                 <h2>Vertical Dump Combustor</h2>
                 <span class="meta">
                     APSYS Lab, IIT Kharagpur | May 2024 – Dec 2024 |
@@ -473,7 +532,8 @@
                 <p>
                     Assisted with dynamic-pressure measurements under controlled
                     operating conditions and processed the acquired data using
-                    FFT and spectrogram analysis to identify dominant acoustic modes.
+                    FFT and spectrogram analysis to identify the dominant pressure
+                    oscillations.
                 </p>
                 <p>
                     Worked with Kistler pressure sensors, high-speed DAQ systems,
@@ -492,7 +552,7 @@
             </div>
 
             <!-- PROJECT 3: AIAA DBF -->
-            <div id="project-3" class="project-detail">
+            <div id="project-dbf" class="project-detail">
                 <h2>AIAA Design/Build/Fly 2026</h2>
                 <span class="meta">
                     Design Team Lead | Nov 2025 – Apr 2026
@@ -575,7 +635,7 @@
             </div>
 
             <!-- PROJECT 4: SEA WAVE -->
-            <div id="project-4" class="project-detail">
+            <div id="project-sea-wave" class="project-detail">
                 <h2>Sea Wave Detection via Deep Learning</h2>
                 <span class="meta">
                     RAFT Lab, IIT Madras | May 2025 – Jun 2025 |
@@ -600,29 +660,88 @@
             </div>
 
         </div>
+
+            <!-- SKILLS -->
+            <div class="skills-section">
+
+                <div class="skill-category">
+                    <h4>Research Areas</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Combustion Instability</span>
+                        <span class="skill-tag">Thermoacoustics</span>
+                        <span class="skill-tag">Vortex Dynamics</span>
+                        <span class="skill-tag">Compressible Flow</span>
+                        <span class="skill-tag">Density-Stratified Flow</span>
+                        <span class="skill-tag">Baroclinic Vorticity</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h4>Diagnostics & DAQ</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Z-Type Schlieren</span>
+                        <span class="skill-tag">Shadowgraphy</span>
+                        <span class="skill-tag">High-Speed Imaging</span>
+                        <span class="skill-tag">High-Speed DAQ</span>
+                        <span class="skill-tag">LabVIEW</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h4>CFD & Engineering</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">ANSYS Fluent</span>
+                        <span class="skill-tag">OpenFOAM (learning)</span>
+                        <span class="skill-tag">HPC (PARAM Shakti)</span>
+                        <span class="skill-tag">MATLAB</span>
+                        <span class="skill-tag">Onshape</span>
+                        <span class="skill-tag">SolidWorks</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h4>Programming & AI</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">C/C++</span>
+                        <span class="skill-tag">PyTorch</span>
+                        <span class="skill-tag">OpenCV</span>
+                        <span class="skill-tag">PySR</span>
+                    </div>
+                </div>
+
+            </div>
     </div>
 </div>
 
+<script src="links.js"></script>
 <script>
-    // Project Tabs Logic
-    function showProject(projectId, buttonElement) {
-        const allDetails = document.querySelectorAll('.project-detail');
-        allDetails.forEach(detail => {
-            detail.style.display = 'none';
+    // Project Tabs Logic: each project has its own address, e.g. research.html#cfd
+    function showProject(name, scroll) {
+        const target = document.getElementById('project-' + name);
+        if (!target) return;
+        document.querySelectorAll('.project-detail').forEach(d => {
+            d.style.display = d === target ? 'block' : 'none';
         });
-
-        const allButtons = document.querySelectorAll('.project-link');
-        allButtons.forEach(btn => {
-            btn.classList.remove('active-project');
+        document.querySelectorAll('.project-link').forEach(b => {
+            b.classList.toggle('active-project', b.dataset.project === name);
         });
-
-        const selectedProject = document.getElementById(projectId);
-        if (selectedProject) {
-            selectedProject.style.display = 'block';
+        // On phones the details are below the list, so move the page to them
+        if (scroll && window.innerWidth < 768) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-
-        buttonElement.classList.add('active-project');
     }
+
+    document.querySelectorAll('[data-project]').forEach(b => {
+        b.addEventListener('click', () => {
+            history.replaceState(null, '', '#' + b.dataset.project);
+            showProject(b.dataset.project, true);
+        });
+    });
+
+    const openFromAddress = () => showProject(location.hash.slice(1), true);
+    window.addEventListener('hashchange', openFromAddress);
+    openFromAddress();
 
     // Theme Toggle Logic
     const toggleBtn = document.getElementById('theme-toggle');
