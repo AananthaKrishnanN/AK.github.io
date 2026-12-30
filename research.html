@@ -347,12 +347,13 @@
         th, td { text-align: left; padding: 0.7rem 0.8rem; border-bottom: 1px solid var(--border); }
         th { color: var(--text-bright); font-weight: 600; }
 
-        img.project-image { cursor: zoom-in; }
+        .project-image { cursor: zoom-in; }
+        video.project-image { display: block; background: #000000; }
         .viewer { border: none; padding: 0; background: transparent; max-width: 95vw; max-height: 95vh; cursor: zoom-out; }
         .viewer::backdrop { background: rgba(0, 0, 0, 0.85); }
-        .viewer img { display: block; max-width: 95vw; max-height: 95vh; width: 1100px; object-fit: contain; }
+        .viewer img, .viewer video { display: block; max-width: 95vw; max-height: 95vh; width: 1100px; object-fit: contain; }
 
-        a:focus-visible, button:focus-visible, img:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+        a:focus-visible, button:focus-visible, .project-image:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
         /* Mobile specific styling */
         @media (max-width: 768px) {
@@ -469,8 +470,8 @@
                     What does a blast wave do to a rocket injector's jet in the instant it passes through? To find out, we fired one sideways across a planar air–helium jet and filmed the density field as the wave crossed each gas interface.
                 </p>
                 <figure data-image="experimentShock" hidden>
-                    <img alt="Animation of a shock wave meeting the injector flow" class="project-image">
-                    <figcaption class="caption"><em>A shock wave meeting the injector flow</em></figcaption>
+                    <img alt="Schlieren video of a shock wave meeting helium and air jets at the injector" class="project-image">
+                    <figcaption class="caption"><em>Raw Schlieren of a shock wave meeting the injector jets, filmed at 110,000 frames per second</em></figcaption>
                 </figure>
                 <p id="experimentShock-backup" hidden>
                     <a data-link="experimentVideo" class="resource-button">Watch the video ↗</a>
@@ -485,7 +486,7 @@
                 </figure>
                 <h3 class="section-title">Seeing the interaction</h3>
                 <p>
-                    A Z-type Schlieren system makes density gradients visible, so both the wave and the gas interfaces appear in the same image. We recorded at up to 110,000 frames per second.
+                    A Z-type Schlieren system makes density gradients visible, so both the wave and the gas interfaces appear in the same image. We recorded at 110,000 frames per second.
                 </p>
                 <p>
                     Our first runs, with helium at 18 m/s around air at 6 m/s, were fully turbulent, and that turbulence hid the vorticity we were looking for. We lowered the jet speeds until the interfaces were clear enough to follow, and built the study on two cases:
@@ -502,6 +503,15 @@
                 <p>
                     Swapping the gases reverses the density gradient, so the wave meets the light-to-heavy and heavy-to-light interfaces in the opposite order. Each case was also recorded without the wave, which separates the wave's effect from the natural motion of the jet.
                 </p>
+                <h3 class="section-title">What we saw</h3>
+                <p>
+                    The wave arrives at Mach 1.24 and passes within about a millisecond. By then, the jets have only started to react.
+                </p>
+                <ul>
+                    <li><strong>The flow reverses first.</strong> Within about half a millisecond, gas is pushed back into the injector. It then comes out again and rolls over the edge.</li>
+                    <li><strong>The effect far outlasts the wave.</strong> Both jets swing 40–50 mm sideways and take about 0.3 s to come back.</li>
+                    <li><strong>Helium is the easy way in.</strong> The main disturbance reaches 32–37 mm into the helium passages, but only 10–13 mm into the air passages.</li>
+                </ul>
                 <figure data-image="experimentSchlieren" hidden>
                     <img alt="High-speed Schlieren of the wave crossing the jet" class="project-image">
                     <figcaption class="caption"><em>High-speed Schlieren of the wave crossing the jet</em></figcaption>
@@ -753,7 +763,7 @@
     </div>
 </div>
 
-<script src="links.js"></script>
+<script src="links.js?v=4"></script>
 <script>
     // Project Tabs Logic: each project has its own address, e.g. research.html#cfd
     function showProject(name, scroll) {
