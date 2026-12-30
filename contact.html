@@ -130,10 +130,10 @@
             }
         }
 
-        .serif-heading {
-            font-family: "Georgia", "Times New Roman", serif;
-            font-size: 3.5rem;
-            font-weight: 400;
+        .page-heading {
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
             color: var(--text-bright);
             margin-top: 0;
             margin-bottom: 1.5rem;
@@ -146,40 +146,31 @@
         }
 
         .primary-link {
-            font-family: monospace;
-            font-size: 1rem;
+            font-size: 1.15rem;
             color: var(--accent);
             text-decoration: none;
             border-bottom: 1px solid var(--accent);
-            padding-bottom: 0.3rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            transition: opacity 0.2s ease;
+            padding-bottom: 0.2rem;
+            overflow-wrap: anywhere;
         }
 
         .primary-link:hover {
             opacity: 0.8;
         }
 
-        .elsewhere-links {
-            display: flex;
-            gap: 1.5rem;
-            margin-bottom: 4rem;
-        }
+        .elsewhere-links { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 3rem; }
 
         .elsewhere-links a {
-            font-family: monospace;
-            font-size: 1rem;
+            padding: 0.55rem 1.2rem;
+            border: 1px solid var(--accent);
+            border-radius: 6px;
             color: var(--text-bright);
             text-decoration: none;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            transition: color 0.2s ease;
+            font-size: 0.95rem;
         }
 
-        .elsewhere-links a:hover {
-            color: var(--accent);
-        }
+        .elsewhere-links a:hover { color: var(--accent); }
+        a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
         .tag-container {
             display: flex;
@@ -221,14 +212,14 @@
         
         <!-- Left Side -->
         <div class="contact-left">
-            <h1 class="serif-heading">Let's Connect</h1>
+            <h1 class="page-heading">Let's Connect</h1>
             <p>Interested in research collaborations, propulsion, combustion, fluid dynamics, or engineering projects? I'd be glad to connect.</p>
             <a href="mailto:krishnavarathinam@gmail.com" class="primary-link">krishnavarathinam@gmail.com</a>
         </div>
 
         <!-- Right Side -->
         <div class="contact-right">
-            <h1 class="serif-heading">Elsewhere</h1>
+            <h2 class="page-heading">Elsewhere</h2>
             <div class="elsewhere-links">
                 <a data-link="cv">CV</a>
                 <a href="https://www.linkedin.com/in/aananthakrishnan/" target="_blank">LinkedIn</a>
