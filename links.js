@@ -21,7 +21,7 @@ const IMAGES = {
 
 // The looping video. Upload the file to this repository with exactly this name.
 // If it is missing, visitors see a "Watch the video" link to Google Drive instead.
-const VIDEO = "Shock_meets_injector.mp4";
+const VIDEO = "Shock_meets_injector.gif";
 
 /* ---- No need to edit below this line ---- */
 document.querySelectorAll('[data-link]').forEach(a => {
