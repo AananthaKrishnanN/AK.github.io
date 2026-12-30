@@ -6,6 +6,7 @@
     <title>Research | Aanantha Krishnan N</title>
     <link rel="icon" type="image/png" href="icon.png">
 
+    <script>try { document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") || "dark"); } catch (e) {}</script>
     <style>
         /* Base Dark Theme Variables */
         :root {
@@ -339,6 +340,19 @@
         .part-card strong { display: block; color: var(--text-bright); margin-bottom: 0.4rem; }
 
         figure { margin: 0 0 1.5rem; }
+        .two-column-images > figure { flex: 1; min-width: 240px; }
+
+        .table-wrap { overflow-x: auto; margin-bottom: 1.5rem; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 0.7rem 0.8rem; border-bottom: 1px solid var(--border); }
+        th { color: var(--text-bright); font-weight: 600; }
+
+        img.project-image { cursor: zoom-in; }
+        .viewer { border: none; padding: 0; background: transparent; max-width: 95vw; max-height: 95vh; cursor: zoom-out; }
+        .viewer::backdrop { background: rgba(0, 0, 0, 0.85); }
+        .viewer img { display: block; max-width: 95vw; max-height: 95vh; width: 1100px; object-fit: contain; }
+
+        a:focus-visible, button:focus-visible, img:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
         /* Mobile specific styling */
         @media (max-width: 768px) {
@@ -418,26 +432,26 @@
                     <a data-link="btpPresentation" class="resource-button">BTP-1 Presentation ↗</a>
                 </div>
                 <p>
-                    In a rocket engine, pressure waves can travel sideways across the propellant injectors. When such a wave crosses the boundary between a light and a heavy gas, it makes the flow there start to spin. This is called baroclinic vorticity, and it can change how the propellants mix and burn.
+                    Transverse combustion instability has long been one of the hardest problems in liquid rocket engines: pressure waves sweep sideways across the injector face, disturb the propellant jets, and can feed on the heat those jets release. My thesis looks at the first link in that chain, the moment a wave meets the jet.
                 </p>
                 <p>
-                    My thesis studies this step on its own, without combustion, using air and helium in a planar shear coaxial injector.
+                    A shear coaxial injector places a light gas beside a heavy one, so its shear layers carry a steep density gradient. When a pressure wave crosses them at an angle, the pressure and density gradients are misaligned and the interface starts to rotate. This is baroclinic vorticity, set by ∇ρ × ∇p. I studied it in a non-reacting air–helium jet, where it can be seen without the added complexity of a flame.
                 </p>
                 <img src="1.png"
                      alt="Schematic of a transverse pressure wave crossing a coaxial flow"
                      class="project-image img-fluid w-50">
                 <p class="caption">
-                    <em>A transverse pressure wave crossing the light and heavy gas interfaces of the injector flow</em>
+                    <em>A transverse wave crossing the light and heavy gas interfaces of the injector flow</em>
                 </p>
                 <h3 class="section-title">Two parts of the work</h3>
                 <div class="part-cards">
                     <button class="part-card" data-project="experiments">
                         <strong>Experimental Work</strong>
-                        A blast wave crosses the jet and is filmed with high-speed Schlieren.
+                        A blast wave fired across an air–helium jet, filmed with high-speed Schlieren.
                     </button>
                     <button class="part-card" data-project="cfd">
                         <strong>CFD Work</strong>
-                        The solver is verified first, then used to study the jet and the shock.
+                        A solver verified against NASA, then applied to the injector jet and to shocked interfaces.
                     </button>
                 </div>
             </div>
@@ -452,33 +466,42 @@
                     <a data-link="scitechPaper" class="resource-button">SciTech Paper ↗</a>
                 </div>
                 <p>
-                    A blast wave is sent across a planar air–helium jet to see how the gas interfaces respond. I helped design the rig and run the experiments with the APSYS Lab team.
+                    What does a blast wave do to a rocket injector's jet in the instant it passes through? To find out, we fired one sideways across a planar air–helium jet and filmed the density field as the wave crossed each gas interface.
                 </p>
-                <figure id="experiment-video-box">
-                    <video id="experiment-video" class="project-image" autoplay loop muted playsinline controls
-                           aria-label="Video of a shock wave meeting the injector flow"></video>
+                <figure data-image="experimentShock" hidden>
+                    <img alt="Animation of a shock wave meeting the injector flow" class="project-image">
                     <figcaption class="caption"><em>A shock wave meeting the injector flow</em></figcaption>
                 </figure>
-                <p id="experiment-video-backup" hidden>
+                <p id="experimentShock-backup" hidden>
                     <a data-link="experimentVideo" class="resource-button">Watch the video ↗</a>
+                </p>
+                <h3 class="section-title">The facility</h3>
+                <p>
+                    I helped design the rig: a planar injector with a 19.05 mm centre jet between two 6.35 mm co-flow slots, mounted at the end of the lab's pre-detonator chamber. The pre-detonator launches the blast wave, which spreads out before it reaches the jet. Choked orifices meter each gas line, with LabVIEW controlling the flow and pressure sensors recording the supply pressure.
                 </p>
                 <figure data-image="experimentRig" hidden>
                     <img alt="Experimental setup for the blast wave and coaxial jet" class="project-image">
                     <figcaption class="caption"><em>Experimental setup</em></figcaption>
                 </figure>
-                <h3 class="section-title">Setup</h3>
-                <ul>
-                    <li><strong>Injector:</strong> a 19.05 mm centre jet between two 6.35 mm co-flow slots.</li>
-                    <li><strong>Wave source:</strong> a pre-detonator that fires a blast wave into the test section.</li>
-                    <li><strong>Flow control:</strong> choked orifices set the gas flow, controlled through LabVIEW.</li>
-                    <li><strong>Imaging:</strong> Z-type Schlieren with a high-speed camera, at 110,000 frames per second in the early tests.</li>
-                </ul>
-                <h3 class="section-title">Test cases</h3>
-                <ul>
-                    <li>Both gas arrangements were tested: helium around air, and air around helium.</li>
-                    <li>The final cases used lower jet speeds, because the faster jets were too turbulent to show the effect of the wave clearly.</li>
-                    <li>Each final case has a matching recording without the wave, so its effect can be separated from the natural motion of the jet.</li>
-                </ul>
+                <h3 class="section-title">Seeing the interaction</h3>
+                <p>
+                    A Z-type Schlieren system makes density gradients visible, so both the wave and the gas interfaces appear in the same image. We recorded at up to 110,000 frames per second.
+                </p>
+                <p>
+                    Our first runs, with helium at 18 m/s around air at 6 m/s, were fully turbulent, and that turbulence hid the vorticity we were looking for. We lowered the jet speeds until the interfaces were clear enough to follow, and built the study on two cases:
+                </p>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Arrangement</th><th>Centre jet</th><th>Co-flow</th></tr></thead>
+                        <tbody>
+                            <tr><td>Heavy core</td><td>Air, 1 m/s</td><td>Helium, 6 m/s</td></tr>
+                            <tr><td>Light core</td><td>Helium, 2 m/s</td><td>Air, 4 m/s</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>
+                    Swapping the gases reverses the density gradient, so the wave meets the light-to-heavy and heavy-to-light interfaces in the opposite order. Each case was also recorded without the wave, which separates the wave's effect from the natural motion of the jet.
+                </p>
                 <figure data-image="experimentSchlieren" hidden>
                     <img alt="High-speed Schlieren of the wave crossing the jet" class="project-image">
                     <figcaption class="caption"><em>High-speed Schlieren of the wave crossing the jet</em></figcaption>
@@ -495,32 +518,41 @@
                     <a data-link="aviationAbstract" class="resource-button">AVIATION Abstract ↗</a>
                 </div>
                 <p>
-                    The simulations use unsteady RANS with the k-ω SST turbulence model in ANSYS Fluent, run on IIT Kharagpur's PARAM Shakti supercomputer. The solver was checked against a known case before being used on our own flow.
+                    A simulation of a new flow is only as good as the evidence that its solver works. I first tested mine on a case with a known answer, then used it on our injector and on shocked gas interfaces. All cases use ANSYS Fluent with the k-ω SST turbulence model, run on the PARAM Shakti supercomputer at IIT Kharagpur.
                 </p>
-                <h3 class="section-title">1. Solver verification</h3>
+                <h3 class="section-title">Verifying the solver against NASA</h3>
                 <p>
-                    I reproduced NASA Langley's 2D coflowing jet case on successively finer grids. The velocity agreed with NASA's FUN3D solution to within 0.15% at the three stations compared.
+                    I rebuilt NASA Langley's 2D coflowing jet case from its published grids and compared my results with NASA's FUN3D solution. On grids of 5,120 and 20,480 cells, velocity agreed to within 0.15% at all three reference stations, and the peak turbulence quantities to about 1%.
+                </p>
+                <p>
+                    The exercise also caught a real mistake. A far-field condition on the top boundary was feeding turbulence into the domain and causing a 29% error in the drag on the splitter plate. Changing it to a symmetry condition removed the problem before it could reach our own simulations.
                 </p>
                 <figure data-image="cfdVerification" hidden>
                     <img alt="Velocity comparison with the NASA reference solution" class="project-image">
                     <figcaption class="caption"><em>Comparison with the NASA reference solution</em></figcaption>
                 </figure>
-                <h3 class="section-title">2. Baseline jet</h3>
+                <h3 class="section-title">The air–air baseline jet</h3>
                 <p>
-                    I built a block-structured mesh of our injector and simulated an air–air jet first, to understand the flow and the boundary conditions before adding a second gas.
+                    I built a block-structured mesh of 130,520 cells for the injector, with cells clustered at the posts where the shear layers begin. Running air in all three streams isolates the effect of shear alone, with no density difference. The shear layers leave the posts, roll into a growing wave pattern, and close in on the centre jet as the surrounding air mixes into it.
                 </p>
-                <h3 class="section-title">3. Shock and gas interface</h3>
+                <div class="two-column-images">
+                    <figure data-image="cfdVorticity" hidden>
+                        <img alt="Vorticity magnitude in the air-air coaxial jet" class="project-image">
+                        <figcaption class="caption"><em>Vorticity magnitude: the shear layers forming at the injector posts</em></figcaption>
+                    </figure>
+                    <figure data-image="cfdTracer" hidden>
+                        <img alt="Tracer concentration in the air-air coaxial jet" class="project-image">
+                        <figcaption class="caption"><em>Tracer marking centre-jet air: 1 (red) is unmixed, 0 (blue) is surrounding air</em></figcaption>
+                    </figure>
+                </div>
+                <h3 class="section-title">Shock meets density interface</h3>
                 <p>
-                    Shock-tube simulations of helium–air interfaces, with the wave arriving from the light side and from the heavy side, show how the direction of travel changes the vorticity created.
+                    With the same solver, I simulated shock waves striking helium–air interfaces from both sides. When the wave goes from light gas to heavy gas, and then from heavy to light, the density gradient flips relative to the wave, and so does the sign of the baroclinic vorticity it leaves behind. A coaxial jet has both kinds of interface, so a single passing wave spins them in opposite senses.
                 </p>
                 <figure data-image="cfdResult" hidden>
                     <img alt="CFD result of the shock and gas interface" class="project-image">
-                    <figcaption class="caption"><em>Result from the current solver</em></figcaption>
+                    <figcaption class="caption"><em>Shock and density interface simulation</em></figcaption>
                 </figure>
-                <h3 class="section-title">Next step</h3>
-                <p>
-                    Simulating the wave crossing the full air–helium jet, for comparison with the Schlieren experiments.
-                </p>
             </div>
 
             <!-- PROJECT 2: VERTICAL DUMP COMBUSTOR -->
