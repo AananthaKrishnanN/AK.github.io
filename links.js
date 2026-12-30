@@ -1,7 +1,7 @@
 /* EDIT ONLY THIS FILE to add or change links and pictures.
    Paste each link between the quotes. An empty link shows "(link coming soon)".
    For pictures: upload the image to this repository, then type its exact file name.
-   An empty picture is simply not shown. */
+   An empty or missing picture is simply not shown. */
 
 const LINKS = {
     cv:               "https://drive.google.com/file/d/1CZbB6iG9qTz9ROtnplV6PlT9WchAI8e1/view?usp=sharing",
@@ -13,15 +13,14 @@ const LINKS = {
 };
 
 const IMAGES = {
-    experimentRig:      "",   // photo of the experimental setup
-    experimentSchlieren:"",   // a Schlieren frame or GIF
-    cfdVerification:    "",   // NASA coflowing-jet comparison plot
-    cfdResult:          ""    // a result from the current solver
+    experimentShock:     "Shock_meets_injector.gif", // animated GIF, loops by itself
+    experimentRig:       "",                         // photo of the experimental setup
+    experimentSchlieren: "",                         // another Schlieren frame or GIF
+    cfdVorticity:        "Picture2.gif",             // air-air jet, vorticity
+    cfdTracer:           "Picture1.gif",             // air-air jet, tracer
+    cfdVerification:     "",                         // NASA coflowing-jet comparison plot
+    cfdResult:           ""                          // shock and interface result
 };
-
-// The looping video. Upload the file to this repository with exactly this name.
-// If it is missing, visitors see a "Watch the video" link to Google Drive instead.
-const VIDEO = "Shock_meets_injector.gif";
 
 /* ---- No need to edit below this line ---- */
 document.querySelectorAll('[data-link]').forEach(a => {
@@ -36,21 +35,29 @@ document.querySelectorAll('[data-link]').forEach(a => {
 });
 document.querySelectorAll('[data-image]').forEach(fig => {
     const file = IMAGES[fig.dataset.image];
-    if (file) { fig.querySelector('img').src = file; fig.hidden = false; }
+    const backup = document.getElementById(fig.dataset.image + '-backup');
+    const missing = () => { fig.hidden = true; if (backup) backup.hidden = false; };
+    if (!file) { missing(); return; }
+    const img = fig.querySelector('img');
+    img.addEventListener('error', missing);
+    img.src = file;
+    fig.hidden = false;
 });
 
-const video = document.getElementById('experiment-video');
-if (video) {
-    const box = document.getElementById('experiment-video-box');
-    const backup = document.getElementById('experiment-video-backup');
-    const useBackup = () => { box.hidden = true; backup.hidden = false; };
-    if (VIDEO) {
-        video.addEventListener('loadeddata', () => { box.hidden = false; backup.hidden = true; });
-        video.addEventListener('error', useBackup);
-        video.src = VIDEO;
-        // Some browsers skip autoplay while the tab is hidden, so start it when it appears
-        new IntersectionObserver(e => {
-            if (e[0].isIntersecting) video.play().catch(() => {}); else video.pause();
-        }).observe(video);
-    } else { useBackup(); }
-}
+/* Click a picture to see it larger. Press Escape or click again to close. */
+const viewer = document.createElement('dialog');
+viewer.className = 'viewer';
+viewer.setAttribute('aria-label', 'Enlarged picture');
+viewer.innerHTML = '<img alt="">';
+document.body.appendChild(viewer);
+viewer.addEventListener('click', () => viewer.close());
+document.querySelectorAll('img.project-image').forEach(img => {
+    img.tabIndex = 0;
+    const open = () => {
+        viewer.firstChild.src = img.src;
+        viewer.firstChild.alt = img.alt;
+        viewer.showModal();
+    };
+    img.addEventListener('click', open);
+    img.addEventListener('keydown', e => { if (e.key === 'Enter') open(); });
+});
